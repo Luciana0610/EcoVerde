@@ -6,6 +6,7 @@ Docker Compose y Kubernetes.
 
 ---
 
+
 ## 1. Observabilidad en Docker
 
 Comandos ejecutados sobre el contenedor `ecoverde-web`:

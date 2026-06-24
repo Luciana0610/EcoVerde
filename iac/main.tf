@@ -6,6 +6,7 @@
 # servicios en la nube ni costos asociados.
 # =====================================================
 
+
 terraform {
   required_providers {
     local = {

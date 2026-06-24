@@ -1,0 +1,60 @@
+# =====================================================
+# compose.yml — EcoVerde Antioquia S.A.S.
+# Servicios:
+#   1. web      → Página institucional (Nginx + HTML)
+#   2. portainer → Panel visual de gestión Docker
+# Red: ecoverde-net (bridge personalizada)
+# Volumen: ecoverde-logs (persistencia de logs Nginx)
+# =====================================================
+
+version: "3.9"
+
+services:
+
+  # ── Servicio 1: Página web institucional ──────────
+  web:
+    build:
+      context: .           # Usa el Dockerfile de esta carpeta
+      dockerfile: Dockerfile
+    container_name: ecoverde-web
+    restart: unless-stopped
+    ports:
+      - "8080:80"          # Acceso: http://localhost:8080
+    volumes:
+      - ecoverde-logs:/var/log/nginx   # Persistencia de logs
+    networks:
+      - ecoverde-net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ── Servicio 2: Portainer (panel de gestión) ──────
+  portainer:
+    image: portainer/portainer-ce:latest
+    container_name: ecoverde-portainer
+    restart: unless-stopped
+    ports:
+      - "9000:9000"        # Acceso: http://localhost:9000
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock   # Acceso al daemon Docker
+      - portainer-data:/data                         # Persistencia del panel
+    networks:
+      - ecoverde-net
+
+# ── Volúmenes ─────────────────────────────────────
+volumes:
+  ecoverde-logs:
+    driver: local
+    name: ecoverde-logs
+
+  portainer-data:
+    driver: local
+    name: portainer-data
+
+# ── Redes ─────────────────────────────────────────
+networks:
+  ecoverde-net:
+    driver: bridge
+    name: ecoverde-net

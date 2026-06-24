@@ -1,0 +1,58 @@
+# =====================================================
+# pipeline.yml — CI/CD EcoVerde Antioquia S.A.S.
+# Automatiza: validación del Dockerfile, build de la
+# imagen y verificación de que el contenedor responde.
+# Se ejecuta en cada push a main y también de forma manual.
+# =====================================================
+
+name: CI - Build y validacion EcoVerde Web
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    name: Build de imagen y prueba de contenedor
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el codigo del repositorio
+        uses: actions/checkout@v4
+
+      - name: Construir la imagen Docker
+        run: docker build -t ecoverde-web:ci .
+
+      - name: Levantar contenedor de prueba
+        run: docker run -d --name ecoverde-ci -p 8080:80 ecoverde-web:ci
+
+      - name: Esperar arranque del contenedor
+        run: sleep 5
+
+      - name: Verificar que el sitio responde (HTTP 200)
+        run: |
+          status=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080)
+          echo "Codigo HTTP recibido: $status"
+          if [ "$status" -ne 200 ]; then
+            echo "El servicio no respondio correctamente"
+            exit 1
+          fi
+
+      - name: Mostrar logs del contenedor
+        run: docker logs ecoverde-ci
+
+      - name: Guardar logs como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-ecoverde-ci
+          path: logs-ci.txt
+        continue-on-error: true
+
+      - name: Detener y eliminar contenedor de prueba
+        if: always()
+        run: |
+          docker stop ecoverde-ci || true
+          docker rm ecoverde-ci || true

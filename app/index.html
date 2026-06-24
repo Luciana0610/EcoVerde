@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoVerde Antioquia S.A.S.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --verde-oscuro: #1a3a2a;
+      --verde-medio: #2d6a4f;
+      --verde-claro: #52b788;
+      --verde-suave: #b7e4c7;
+      --tierra: #a87c5a;
+      --crema: #f4efe8;
+      --blanco: #fafaf8;
+      --texto: #1c2b22;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--blanco);
+      color: var(--texto);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(26, 58, 42, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 1rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: var(--verde-suave); letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--verde-suave); text-decoration: none;
+      font-size: 0.9rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--verde-claro); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(155deg, var(--verde-oscuro) 0%, #0f2318 60%, #1a3a2a 100%);
+      display: grid; place-items: center; position: relative; overflow: hidden;
+      padding: 6rem 4rem 4rem;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(82,183,136,0.12) 0%, transparent 70%);
+    }
+    .hero-bg-text {
+      position: absolute; bottom: -2rem; right: -1rem;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(8rem, 18vw, 18rem);
+      font-weight: 900; color: rgba(255,255,255,0.03);
+      line-height: 1; user-select: none; pointer-events: none;
+    }
+    .hero-content { max-width: 900px; position: relative; z-index: 1; }
+    .hero-tag {
+      display: inline-block; background: var(--verde-claro);
+      color: var(--verde-oscuro); font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0.4rem 1rem; border-radius: 100px; margin-bottom: 2rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      font-weight: 900; line-height: 1.05;
+      color: var(--blanco); margin-bottom: 1.5rem;
+    }
+    .hero h1 span { color: var(--verde-claro); }
+    .hero p {
+      font-size: 1.2rem; color: rgba(183,228,199,0.8);
+      max-width: 560px; line-height: 1.75; margin-bottom: 3rem;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--verde-claro); color: var(--verde-oscuro);
+      font-weight: 700; font-size: 0.95rem; letter-spacing: 0.05em;
+      padding: 1rem 2.2rem; border-radius: 100px;
+      text-decoration: none; transition: transform 0.2s, background 0.2s;
+    }
+    .btn-primary:hover { background: var(--verde-suave); transform: translateY(-2px); }
+
+    /* BIENVENIDA */
+    .bienvenida {
+      background: var(--crema);
+      padding: 6rem 4rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .bienvenida-texto h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700;
+      color: var(--verde-oscuro); margin-bottom: 1.5rem; line-height: 1.2;
+    }
+    .bienvenida-texto p {
+      font-size: 1.05rem; line-height: 1.85; color: #4a5e52; margin-bottom: 1rem;
+    }
+    .bienvenida-visual {
+      background: var(--verde-oscuro);
+      border-radius: 2rem; padding: 3rem;
+      display: flex; flex-direction: column; gap: 1.5rem;
+    }
+    .stat-item { display: flex; align-items: center; gap: 1.2rem; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem; font-weight: 900; color: var(--verde-claro); line-height: 1;
+    }
+    .stat-label { color: var(--verde-suave); font-size: 0.9rem; line-height: 1.3; }
+    .divider-h { height: 1px; background: rgba(82,183,136,0.2); }
+
+    /* SERVICIOS */
+    .servicios {
+      padding: 6rem 4rem; background: var(--blanco);
+    }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-tag {
+      display: inline-block; color: var(--verde-medio);
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.15em;
+      text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--verde-oscuro);
+    }
+    .servicios-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .servicio-card {
+      background: var(--crema); border-radius: 1.5rem; padding: 2.5rem;
+      border: 1px solid rgba(82,183,136,0.15);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .servicio-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: var(--verde-claro); transform: scaleX(0);
+      transform-origin: left; transition: transform 0.3s;
+    }
+    .servicio-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(26,58,42,0.12); }
+    .servicio-card:hover::before { transform: scaleX(1); }
+    .servicio-icon {
+      font-size: 2.5rem; margin-bottom: 1.2rem; display: block;
+    }
+    .servicio-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700; color: var(--verde-oscuro); margin-bottom: 0.8rem;
+    }
+    .servicio-card p { font-size: 0.95rem; line-height: 1.7; color: #5a7060; }
+
+    /* CONTACTO */
+    .contacto {
+      background: var(--verde-oscuro); padding: 6rem 4rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+    }
+    .contacto-info h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+      color: var(--blanco); margin-bottom: 1rem;
+    }
+    .contacto-info p { color: var(--verde-suave); font-size: 1rem; line-height: 1.7; margin-bottom: 2.5rem; }
+    .contacto-datos { display: flex; flex-direction: column; gap: 1.2rem; }
+    .dato {
+      display: flex; align-items: flex-start; gap: 1rem;
+      background: rgba(255,255,255,0.06); border-radius: 1rem; padding: 1.2rem 1.5rem;
+    }
+    .dato-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .dato-content label { font-size: 0.78rem; color: var(--verde-claro); letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 0.3rem; }
+    .dato-content span { color: var(--blanco); font-size: 0.95rem; }
+    .contacto-form { background: var(--blanco); border-radius: 2rem; padding: 2.5rem; }
+    .contacto-form h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 700; color: var(--verde-oscuro); margin-bottom: 1.5rem;
+    }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 500; color: var(--verde-medio); margin-bottom: 0.4rem; letter-spacing: 0.05em; }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%; padding: 0.85rem 1rem; border-radius: 0.75rem;
+      border: 1.5px solid rgba(82,183,136,0.3); background: var(--crema);
+      font-family: 'DM Sans', sans-serif; font-size: 0.95rem; color: var(--texto);
+      outline: none; transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--verde-claro); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .btn-enviar {
+      width: 100%; background: var(--verde-oscuro); color: var(--blanco);
+      border: none; padding: 1rem; border-radius: 0.75rem; font-size: 1rem;
+      font-weight: 700; cursor: pointer; transition: background 0.2s;
+      font-family: 'DM Sans', sans-serif; letter-spacing: 0.05em;
+    }
+    .btn-enviar:hover { background: var(--verde-medio); }
+
+    /* FOOTER */
+    footer {
+      background: #0d1f14; padding: 2rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--verde-suave);
+    }
+    .footer-text { font-size: 0.82rem; color: rgba(183,228,199,0.5); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-content > * { animation: fadeUp 0.7s ease both; }
+    .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+    .hero-content > *:nth-child(2) { animation-delay: 0.25s; }
+    .hero-content > *:nth-child(3) { animation-delay: 0.4s; }
+    .hero-content > *:nth-child(4) { animation-delay: 0.55s; }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .hero, .bienvenida, .servicios, .contacto { padding: 4rem 1.5rem; }
+      .bienvenida, .contacto { grid-template-columns: 1fr; gap: 2.5rem; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🌿 EcoVerde Antioquia</div>
+  <ul class="nav-links">
+    <li><a href="#bienvenida">Nosotros</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">Medellín, Antioquia — Desde 2018</span>
+    <h1>Cultivamos <span>espacios verdes</span> que inspiran</h1>
+    <p>EcoVerde Antioquia S.A.S. transforma entornos con mantenimiento profesional de zonas verdes, diseño de jardines y suministro de materiales para construcción.</p>
+    <a href="#servicios" class="btn-primary">Conoce nuestros servicios →</a>
+  </div>
+  <div class="hero-bg-text">ECO</div>
+</section>
+
+<!-- BIENVENIDA -->
+<section class="bienvenida" id="bienvenida">
+  <div class="bienvenida-texto">
+    <h2>Bienvenidos a EcoVerde Antioquia</h2>
+    <p>Somos una microempresa antioqueña comprometida con la belleza y el cuidado del entorno natural. Nuestro equipo de profesionales combina experiencia técnica con pasión por la naturaleza para entregar resultados que superan expectativas.</p>
+    <p>Desde jardines residenciales hasta grandes proyectos comerciales, cada espacio recibe atención personalizada, materiales de calidad y el compromiso de un equipo que ama lo que hace.</p>
+  </div>
+  <div class="bienvenida-visual">
+    <div class="stat-item">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">Años de experiencia<br>en el sector</div>
+    </div>
+    <div class="divider-h"></div>
+    <div class="stat-item">
+      <div class="stat-num">300+</div>
+      <div class="stat-label">Proyectos completados<br>en Antioquia</div>
+    </div>
+    <div class="divider-h"></div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Compromiso con la<br>calidad y el cliente</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="servicios" id="servicios">
+  <div class="section-header">
+    <div class="section-tag">¿Qué ofrecemos?</div>
+    <h2>Nuestros Servicios</h2>
+  </div>
+  <div class="servicios-grid">
+    <div class="servicio-card">
+      <span class="servicio-icon">✂️</span>
+      <h3>Mantenimiento de Zonas Verdes</h3>
+      <p>Poda, corte de césped, fumigación, fertilización y cuidado integral de áreas verdes residenciales, comerciales e industriales con visitas programadas.</p>
+    </div>
+    <div class="servicio-card">
+      <span class="servicio-icon">🌺</span>
+      <h3>Diseño de Jardines</h3>
+      <p>Creación de espacios verdes a medida: jardines verticales, jardines japoneses, huertos urbanos y paisajismo para terrazas, patios y exteriores.</p>
+    </div>
+    <div class="servicio-card">
+      <span class="servicio-icon">🪨</span>
+      <h3>Suministro de Materiales</h3>
+      <p>Tierra negra, abono orgánico, piedra, gravilla, mulch decorativo, mallas y demás insumos para construcción y adecuación de espacios verdes.</p>
+    </div>
+    <div class="servicio-card">
+      <span class="servicio-icon">💧</span>
+      <h3>Sistemas de Riego</h3>
+      <p>Instalación y mantenimiento de sistemas de riego por goteo, aspersión y automatizados para maximizar la eficiencia hídrica de tus espacios.</p>
+    </div>
+    <div class="servicio-card">
+      <span class="servicio-icon">🌳</span>
+      <h3>Tala y Poda de Árboles</h3>
+      <p>Intervención técnica y segura en árboles: poda de formación, sanidad, reducción de copa y tala controlada con personal certificado.</p>
+    </div>
+    <div class="servicio-card">
+      <span class="servicio-icon">🏗️</span>
+      <h3>Adecuación de Espacios</h3>
+      <p>Construcción de zonas blandas, senderos, muros de contención en gavión y demás obras menores para la transformación integral de entornos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="contacto-info">
+    <h2>Hablemos de tu proyecto</h2>
+    <p>Estamos listos para visitar tu espacio, evaluar tus necesidades y presentarte una propuesta personalizada sin costo. Contáctanos hoy.</p>
+    <div class="contacto-datos">
+      <div class="dato">
+        <span class="dato-icon">📍</span>
+        <div class="dato-content">
+          <label>Ubicación</label>
+          <span>Medellín, Antioquia, Colombia</span>
+        </div>
+      </div>
+      <div class="dato">
+        <span class="dato-icon">📞</span>
+        <div class="dato-content">
+          <label>Teléfono / WhatsApp</label>
+          <span>+57 300 123 4567</span>
+        </div>
+      </div>
+      <div class="dato">
+        <span class="dato-icon">✉️</span>
+        <div class="dato-content">
+          <label>Correo electrónico</label>
+          <span>contacto@ecoverdeantioquia.com</span>
+        </div>
+      </div>
+      <div class="dato">
+        <span class="dato-icon">🕐</span>
+        <div class="dato-content">
+          <label>Horario de atención</label>
+          <span>Lunes a Sábado, 7:00 am – 5:00 pm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contacto-form">
+    <h3>Solicitar información</h3>
+    <div class="form-group">
+      <label>Nombre completo</label>
+      <input type="text" placeholder="Tu nombre" />
+    </div>
+    <div class="form-group">
+      <label>Teléfono o WhatsApp</label>
+      <input type="tel" placeholder="+57 300 000 0000" />
+    </div>
+    <div class="form-group">
+      <label>Servicio de interés</label>
+      <select>
+        <option value="">Selecciona un servicio...</option>
+        <option>Mantenimiento de Zonas Verdes</option>
+        <option>Diseño de Jardines</option>
+        <option>Suministro de Materiales</option>
+        <option>Sistemas de Riego</option>
+        <option>Tala y Poda de Árboles</option>
+        <option>Adecuación de Espacios</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Mensaje</label>
+      <textarea placeholder="Cuéntanos sobre tu proyecto..."></textarea>
+    </div>
+    <button class="btn-enviar">Enviar solicitud 🌿</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🌿 EcoVerde Antioquia S.A.S.</div>
+  <div class="footer-text">© 2024 EcoVerde Antioquia S.A.S. — NIT: 901.234.567-8 — Medellín, Colombia</div>
+</footer>
+
+</body>
+</html>

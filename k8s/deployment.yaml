@@ -4,6 +4,7 @@
 # 2 replicas del contenedor sirviendo la pagina institucional.
 # =====================================================
 
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
